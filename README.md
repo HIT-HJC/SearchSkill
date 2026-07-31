@@ -25,6 +25,14 @@ SearchSkill improves multi-hop exact match with the same Qwen2.5-Instruct backbo
   <img src="assets/results/sft_3b_instruct_main_results.svg" alt="3B-Instruct multi-hop results" width="92%">
 </div>
 
+The same format also reports the self-skill setting, where the SkillBank-guided data are constructed without GPT teacher trajectories.
+
+<div align="center">
+  <img src="assets/results/self_7b_instruct_main_results.svg" alt="7B self-skill multi-hop results" width="92%">
+  <br>
+  <img src="assets/results/self_3b_instruct_main_results.svg" alt="3B self-skill multi-hop results" width="92%">
+</div>
+
 ## Repository Layout
 
 - `data_preparation/`: sampled training data, profiling reports, and sampling scripts.

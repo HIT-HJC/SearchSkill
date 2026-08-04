@@ -1,0 +1,14 @@
+{
+  "description": "Exact 8,000-example rollout manifest used by the released 7B self-evolved SFT experiment.",
+  "rows": 8000,
+  "shards": 6,
+  "official_training_splits_only": true,
+  "sha256": {
+    "shard_00.jsonl": "a49db635bcf1cda9d6f8ea72e844141b445d884900b1a74a9fd335ffdd78eb5b",
+    "shard_01.jsonl": "47a4e16687acc9ddce8478be0151c956e1d2123f50b05248b9aea69e56a0b38d",
+    "shard_02.jsonl": "6ac713b78ecf8244943185b031f10fc55fe34065208d5f7fe0ca9e8db1837418",
+    "shard_03.jsonl": "1ce95af573a303274ce249b6242c9c9a58dee256348e20da54cf0f67274df9dc",
+    "shard_04.jsonl": "24a4d94983090d77fa732be9edfbecfd860de14278303bcd5ad13c638029a3d6",
+    "shard_05.jsonl": "8be9663d286788b3ae117e09b0a6502a95a5b24424ad2346720384165e0e9e6a"
+  }
+}

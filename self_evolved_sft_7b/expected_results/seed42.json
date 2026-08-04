@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "datasets": [
+    {
+      "dataset": "hotpotqa",
+      "n_examples": 200,
+      "n_correct": 78,
+      "strict_em": 0.39
+    },
+    {
+      "dataset": "2wiki",
+      "n_examples": 200,
+      "n_correct": 75,
+      "strict_em": 0.375
+    },
+    {
+      "dataset": "musique",
+      "n_examples": 200,
+      "n_correct": 23,
+      "strict_em": 0.115
+    },
+    {
+      "dataset": "nq",
+      "n_examples": 1000,
+      "n_correct": 373,
+      "strict_em": 0.373
+    },
+    {
+      "dataset": "triviaqa",
+      "n_examples": 1000,
+      "n_correct": 586,
+      "strict_em": 0.586
+    },
+    {
+      "dataset": "popqa",
+      "n_examples": 1000,
+      "n_correct": 468,
+      "strict_em": 0.468
+    },
+    {
+      "dataset": "bamboogle",
+      "n_examples": 125,
+      "n_correct": 41,
+      "strict_em": 0.328
+    }
+  ]
+}

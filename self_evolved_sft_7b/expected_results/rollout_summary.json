@@ -1,0 +1,45 @@
+{
+  "processed": 8000,
+  "passed": 2859,
+  "failed": 5141,
+  "answer_em": 2881,
+  "datasets": {
+    "musique": {
+      "processed": 1876,
+      "passed": 221
+    },
+    "hotpotqa": {
+      "processed": 2247,
+      "passed": 1063
+    },
+    "triviaqa": {
+      "processed": 1021,
+      "passed": 419
+    },
+    "2wiki": {
+      "processed": 1835,
+      "passed": 838
+    },
+    "nq": {
+      "processed": 1021,
+      "passed": 318
+    }
+  },
+  "skills": {
+    "answer-grounding-check": 11844,
+    "entity-resolution-check": 5324,
+    "bridge-entity-search": 5214,
+    "temporal-range-extract": 3226,
+    "complex-comparison-verification": 2816,
+    "verbatim-evidence-span": 2302,
+    "parallel-attribute-compare": 1683,
+    "country-of-origin-resolution": 916,
+    "entity-verification-check": 625,
+    "comparative-entity-search": 398,
+    "complex-bridge-entity-search": 108,
+    "conflict-check": 63,
+    "hidden-entity-search": 49,
+    "verify": 25,
+    "search": 8
+  }
+}

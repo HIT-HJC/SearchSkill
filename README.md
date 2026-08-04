@@ -25,13 +25,13 @@ SearchSkill improves multi-hop exact match with the same Qwen2.5-Instruct backbo
   <img src="assets/results/sft_3b_instruct_main_results.svg" alt="3B-Instruct multi-hop results" width="92%">
 </div>
 
-The same format also reports the self-skill setting, where the SkillBank-guided data are constructed without GPT teacher trajectories.
+The figure below reports all seven benchmarks at both model scales, comparing ZeroSearch, SearchR1-Instruct, GPT-5.4-supervised SearchSkill, and the new self-evolved SearchSkill whose Qwen2.5 models generate and evolve their own skills. The reported 7B self-evolved result is the `seed73531` main run; the other two independent seeds are included in the minimal reproduction folder. <code>Avg.</code> is the macro average over all seven datasets.
 
 <div align="center">
-  <img src="assets/results/self_7b_instruct_main_results.svg" alt="7B self-skill multi-hop results" width="92%">
-  <br>
-  <img src="assets/results/self_3b_instruct_main_results.svg" alt="3B self-skill multi-hop results" width="92%">
+  <img src="assets/results/self_evolved_seven_benchmark_results.svg" alt="Self-evolved SearchSkill results on seven benchmarks at 7B and 3B scales" width="96%">
 </div>
+
+The minimal 7B self-evolved SFT reproduction is available in [`self_evolved_sft_7b/`](self_evolved_sft_7b/README.md).
 
 ## Repository Layout
 
@@ -39,6 +39,7 @@ The same format also reports the self-skill setting, where the SkillBank-guided 
 - `skill_bank/`: seed bank, four evolution rounds, final SkillBank, and the policy eval script.
 - `teacher_trajectory/`: teacher rollout code and released canonical trajectories.
 - `supervised_finetuning/`: SFT data builders, LoRA training wrappers, and merge script.
+- `self_evolved_sft_7b/`: minimal 7B self-evolved rollout, two-stage SFT, and seven-task evaluation reproduction.
 - `reinforcement_learning/`: RL data builder, training wrappers, and benchmark evaluation launcher.
 - `benchmarks/`: public `dev/` and `full/` test JSONL files.
 - `external/runtime_patch/`: SearchSkill-specific files to overlay into a compatible VERL-style RL runtime.

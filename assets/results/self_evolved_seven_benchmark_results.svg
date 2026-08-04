@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650">
+  <title>SearchSkill results on seven QA benchmarks</title>
+  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, GPT-5.4-supervised SearchSkill, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>
+  <defs>
+    <pattern id="diag" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="transparent"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#315F70" stroke-width="1.15" opacity="0.60"/>
+    </pattern>
+    <pattern id="cross" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="transparent"/>
+      <path d="M0,0 L7,7 M7,0 L0,7" stroke="#174D61" stroke-width="0.9" opacity="0.58"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="540" y="28" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="23" font-weight="700" fill="#222">SearchSkill: Seven-Benchmark Results</text>
+  <rect x="111.0" y="45" width="23" height="12" rx="1" fill="#C8DDE1" stroke="#315F70" stroke-width="0.8"/>
+  <text x="141.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">ZeroSearch (GRPO)</text>
+  <rect x="296.0" y="45" width="23" height="12" rx="1" fill="#A9CBD4" stroke="#315F70" stroke-width="0.8"/>
+  <rect x="296.0" y="45" width="23" height="12" rx="1" fill="url(#diag)"/>
+  <text x="326.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchR1-Instruct (GRPO)</text>
+  <rect x="534.0" y="45" width="23" height="12" rx="1" fill="#7FB2C4" stroke="#315F70" stroke-width="0.8"/>
+  <rect x="534.0" y="45" width="23" height="12" rx="1" fill="url(#cross)"/>
+  <text x="564.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchSkill (GPT-5.4)</text>
+  <rect x="739.0" y="45" width="23" height="12" rx="1" fill="#2F7891" stroke="#315F70" stroke-width="0.8"/>
+  <text x="769.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchSkill (Self-Evolved)</text>
+  <text x="540" y="91" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="19" font-weight="700" fill="#222">7B Models</text>
+  <line x1="72" x2="1060" y1="312.0" y2="312.0" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="316.0" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">0</text>
+  <line x1="72" x2="1060" y1="253.7" y2="253.7" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="257.7" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">20</text>
+  <line x1="72" x2="1060" y1="195.4" y2="195.4" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="199.4" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">40</text>
+  <line x1="72" x2="1060" y1="137.1" y2="137.1" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="141.1" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">60</text>
+  <line x1="72" y1="108" x2="72" y2="312" stroke="#222" stroke-width="1"/>
+  <line x1="72" y1="312" x2="1060" y2="312" stroke="#222" stroke-width="1"/>
+  <text x="19" y="210.0" transform="rotate(-90 19 210.0)" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="16" font-weight="700">EM (%)</text>
+  <rect x="89.2" y="205.0" width="20" height="107.0" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="99.2" y="201.0" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">36.7</text>
+  <rect x="112.2" y="196.4" width="20" height="115.6" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="112.2" y="196.4" width="20" height="115.6" fill="url(#diag)"/>
+  <text x="122.2" y="192.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">39.7</text>
+  <rect x="135.2" y="190.8" width="20" height="121.2" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="135.2" y="190.8" width="20" height="121.2" fill="url(#cross)"/>
+  <text x="145.2" y="186.8" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">41.6</text>
+  <rect x="158.2" y="201.3" width="20" height="110.7" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="168.2" y="197.3" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">38.0</text>
+  <text x="133.8" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">NQ</text>
+  <rect x="212.8" y="140.3" width="20" height="171.7" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="222.8" y="136.3" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">58.9</text>
+  <rect x="235.8" y="135.7" width="20" height="176.3" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="235.8" y="135.7" width="20" height="176.3" fill="url(#diag)"/>
+  <text x="245.8" y="131.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">60.5</text>
+  <rect x="258.8" y="134.1" width="20" height="177.9" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="258.8" y="134.1" width="20" height="177.9" fill="url(#cross)"/>
+  <text x="268.8" y="130.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">61.0</text>
+  <rect x="281.8" y="139.5" width="20" height="172.5" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="291.8" y="135.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">59.2</text>
+  <text x="257.2" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">TriviaQA</text>
+  <rect x="336.2" y="174.2" width="20" height="137.8" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="346.2" y="170.2" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">47.3</text>
+  <rect x="359.2" y="192.3" width="20" height="119.7" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="359.2" y="192.3" width="20" height="119.7" fill="url(#diag)"/>
+  <text x="369.2" y="188.3" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">41.1</text>
+  <rect x="382.2" y="162.2" width="20" height="149.8" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="382.2" y="162.2" width="20" height="149.8" fill="url(#cross)"/>
+  <text x="392.2" y="158.2" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">51.4</text>
+  <rect x="405.2" y="173.9" width="20" height="138.1" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="415.2" y="169.9" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">47.4</text>
+  <text x="380.8" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">PopQA</text>
+  <rect x="459.8" y="227.5" width="20" height="84.5" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="469.8" y="223.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">29.0</text>
+  <rect x="482.8" y="195.4" width="20" height="116.6" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="482.8" y="195.4" width="20" height="116.6" fill="url(#diag)"/>
+  <text x="492.8" y="191.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">40.0</text>
+  <rect x="505.8" y="186.7" width="20" height="125.3" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="505.8" y="186.7" width="20" height="125.3" fill="url(#cross)"/>
+  <text x="515.8" y="182.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">43.0</text>
+  <rect x="528.8" y="196.9" width="20" height="115.1" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="538.8" y="192.9" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">39.5</text>
+  <text x="504.2" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">HotpotQA</text>
+  <rect x="583.2" y="221.7" width="20" height="90.3" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="593.2" y="217.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">31.0</text>
+  <rect x="606.2" y="202.7" width="20" height="109.3" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="606.2" y="202.7" width="20" height="109.3" fill="url(#diag)"/>
+  <text x="616.2" y="198.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">37.5</text>
+  <rect x="629.2" y="182.3" width="20" height="129.7" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="629.2" y="182.3" width="20" height="129.7" fill="url(#cross)"/>
+  <text x="639.2" y="178.3" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">44.5</text>
+  <rect x="652.2" y="195.4" width="20" height="116.6" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="662.2" y="191.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">40.0</text>
+  <text x="627.8" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">2Wiki</text>
+  <rect x="706.8" y="290.1" width="20" height="21.9" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="716.8" y="286.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">7.5</text>
+  <rect x="729.8" y="265.4" width="20" height="46.6" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="729.8" y="265.4" width="20" height="46.6" fill="url(#diag)"/>
+  <text x="739.8" y="261.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">16.0</text>
+  <rect x="752.8" y="266.8" width="20" height="45.2" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="752.8" y="266.8" width="20" height="45.2" fill="url(#cross)"/>
+  <text x="762.8" y="262.8" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">15.5</text>
+  <rect x="775.8" y="275.6" width="20" height="36.4" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="785.8" y="271.6" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">12.5</text>
+  <text x="751.2" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">MuSiQue</text>
+  <rect x="830.2" y="246.7" width="20" height="65.3" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="840.2" y="242.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">22.4</text>
+  <rect x="853.2" y="207.1" width="20" height="104.9" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="853.2" y="207.1" width="20" height="104.9" fill="url(#diag)"/>
+  <text x="863.2" y="203.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">36.0</text>
+  <rect x="876.2" y="200.1" width="20" height="111.9" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="876.2" y="200.1" width="20" height="111.9" fill="url(#cross)"/>
+  <text x="886.2" y="196.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">38.4</text>
+  <rect x="899.2" y="221.1" width="20" height="90.9" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="909.2" y="217.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">31.2</text>
+  <text x="874.8" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">Bamboogle</text>
+  <rect x="953.8" y="215.1" width="20" height="96.9" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="963.8" y="211.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">33.3</text>
+  <rect x="976.8" y="199.3" width="20" height="112.7" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="976.8" y="199.3" width="20" height="112.7" fill="url(#diag)"/>
+  <text x="986.8" y="195.3" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">38.7</text>
+  <rect x="999.8" y="189.0" width="20" height="123.0" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="999.8" y="189.0" width="20" height="123.0" fill="url(#cross)"/>
+  <text x="1009.8" y="185.0" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">42.2</text>
+  <rect x="1022.8" y="200.5" width="20" height="111.5" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="1032.8" y="196.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">38.3</text>
+  <text x="998.2" y="338" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">Avg.</text>
+  <text x="540" y="385" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="19" font-weight="700" fill="#222">3B Models</text>
+  <line x1="72" x2="1060" y1="606.0" y2="606.0" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="610.0" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">0</text>
+  <line x1="72" x2="1060" y1="547.7" y2="547.7" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="551.7" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">20</text>
+  <line x1="72" x2="1060" y1="489.4" y2="489.4" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="493.4" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">40</text>
+  <line x1="72" x2="1060" y1="431.1" y2="431.1" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
+  <text x="61" y="435.1" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">60</text>
+  <line x1="72" y1="402" x2="72" y2="606" stroke="#222" stroke-width="1"/>
+  <line x1="72" y1="606" x2="1060" y2="606" stroke="#222" stroke-width="1"/>
+  <text x="19" y="504.0" transform="rotate(-90 19 504.0)" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="16" font-weight="700">EM (%)</text>
+  <rect x="89.2" y="493.5" width="20" height="112.5" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="99.2" y="489.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">38.6</text>
+  <rect x="112.2" y="508.1" width="20" height="97.9" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="112.2" y="508.1" width="20" height="97.9" fill="url(#diag)"/>
+  <text x="122.2" y="504.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">33.6</text>
+  <rect x="135.2" y="496.7" width="20" height="109.3" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="135.2" y="496.7" width="20" height="109.3" fill="url(#cross)"/>
+  <text x="145.2" y="492.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">37.5</text>
+  <rect x="158.2" y="501.7" width="20" height="104.3" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="168.2" y="497.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">35.8</text>
+  <text x="133.8" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">NQ</text>
+  <rect x="212.8" y="438.4" width="20" height="167.6" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="222.8" y="434.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">57.5</text>
+  <rect x="235.8" y="442.8" width="20" height="163.2" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="235.8" y="442.8" width="20" height="163.2" fill="url(#diag)"/>
+  <text x="245.8" y="438.8" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">56.0</text>
+  <rect x="258.8" y="447.8" width="20" height="158.2" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="258.8" y="447.8" width="20" height="158.2" fill="url(#cross)"/>
+  <text x="268.8" y="443.8" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">54.3</text>
+  <rect x="281.8" y="448.9" width="20" height="157.1" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="291.8" y="444.9" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">53.9</text>
+  <text x="257.2" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">TriviaQA</text>
+  <rect x="336.2" y="475.1" width="20" height="130.9" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="346.2" y="471.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">44.9</text>
+  <rect x="359.2" y="478.1" width="20" height="127.9" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="359.2" y="478.1" width="20" height="127.9" fill="url(#diag)"/>
+  <text x="369.2" y="474.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">43.9</text>
+  <rect x="382.2" y="470.2" width="20" height="135.8" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="382.2" y="470.2" width="20" height="135.8" fill="url(#cross)"/>
+  <text x="392.2" y="466.2" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">46.6</text>
+  <rect x="405.2" y="478.1" width="20" height="127.9" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="415.2" y="474.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">43.9</text>
+  <text x="380.8" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">PopQA</text>
+  <rect x="459.8" y="530.2" width="20" height="75.8" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="469.8" y="526.2" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">26.0</text>
+  <rect x="482.8" y="521.5" width="20" height="84.5" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="482.8" y="521.5" width="20" height="84.5" fill="url(#diag)"/>
+  <text x="492.8" y="517.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">29.0</text>
+  <rect x="505.8" y="502.5" width="20" height="103.5" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="505.8" y="502.5" width="20" height="103.5" fill="url(#cross)"/>
+  <text x="515.8" y="498.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">35.5</text>
+  <rect x="528.8" y="490.9" width="20" height="115.1" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="538.8" y="486.9" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">39.5</text>
+  <text x="504.2" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">HotpotQA</text>
+  <rect x="583.2" y="518.6" width="20" height="87.4" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="593.2" y="514.6" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">30.0</text>
+  <rect x="606.2" y="515.7" width="20" height="90.3" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="606.2" y="515.7" width="20" height="90.3" fill="url(#diag)"/>
+  <text x="616.2" y="511.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">31.0</text>
+  <rect x="629.2" y="485.1" width="20" height="120.9" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="629.2" y="485.1" width="20" height="120.9" fill="url(#cross)"/>
+  <text x="639.2" y="481.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">41.5</text>
+  <rect x="652.2" y="502.5" width="20" height="103.5" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="662.2" y="498.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">35.5</text>
+  <text x="627.8" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">2Wiki</text>
+  <rect x="706.8" y="587.1" width="20" height="18.9" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="716.8" y="583.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">6.5</text>
+  <rect x="729.8" y="575.4" width="20" height="30.6" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="729.8" y="575.4" width="20" height="30.6" fill="url(#diag)"/>
+  <text x="739.8" y="571.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">10.5</text>
+  <rect x="752.8" y="559.4" width="20" height="46.6" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="752.8" y="559.4" width="20" height="46.6" fill="url(#cross)"/>
+  <text x="762.8" y="555.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">16.0</text>
+  <rect x="775.8" y="572.5" width="20" height="33.5" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="785.8" y="568.5" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">11.5</text>
+  <text x="751.2" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">MuSiQue</text>
+  <rect x="830.2" y="559.4" width="20" height="46.6" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="840.2" y="555.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">16.0</text>
+  <rect x="853.2" y="524.4" width="20" height="81.6" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="853.2" y="524.4" width="20" height="81.6" fill="url(#diag)"/>
+  <text x="863.2" y="520.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">28.0</text>
+  <rect x="876.2" y="526.7" width="20" height="79.3" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="876.2" y="526.7" width="20" height="79.3" fill="url(#cross)"/>
+  <text x="886.2" y="522.7" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">27.2</text>
+  <rect x="899.2" y="536.1" width="20" height="69.9" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="909.2" y="532.1" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">24.0</text>
+  <text x="874.8" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">Bamboogle</text>
+  <rect x="953.8" y="514.6" width="20" height="91.4" fill="#C8DDE1" stroke="#315F70" stroke-width="0.75"/>
+  <text x="963.8" y="510.6" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#5F858D">31.4</text>
+  <rect x="976.8" y="509.4" width="20" height="96.6" fill="#A9CBD4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="976.8" y="509.4" width="20" height="96.6" fill="url(#diag)"/>
+  <text x="986.8" y="505.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#4F7D8D">33.1</text>
+  <rect x="999.8" y="498.3" width="20" height="107.7" fill="#7FB2C4" stroke="#315F70" stroke-width="0.75"/>
+  <rect x="999.8" y="498.3" width="20" height="107.7" fill="url(#cross)"/>
+  <text x="1009.8" y="494.3" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="400" fill="#2F7891">36.9</text>
+  <rect x="1022.8" y="504.4" width="20" height="101.6" fill="#2F7891" stroke="#315F70" stroke-width="0.75"/>
+  <text x="1032.8" y="500.4" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="9.5" font-weight="700" fill="#174D61">34.9</text>
+  <text x="998.2" y="632" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">Avg.</text>
+</svg>

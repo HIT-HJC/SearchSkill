@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650">
   <title>SearchSkill results on seven QA benchmarks</title>
-  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, GPT-5.4-supervised SearchSkill, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>
+  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, SearchSkill with GPT-5.4-written skills, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>
   <defs>
     <pattern id="diag" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
       <rect width="7" height="7" fill="transparent"/>
@@ -14,16 +14,16 @@
   </defs>
   <rect width="100%" height="100%" fill="white"/>
   <text x="540" y="28" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="23" font-weight="700" fill="#222">SearchSkill: Seven-Benchmark Results</text>
-  <rect x="111.0" y="45" width="23" height="12" rx="1" fill="#C8DDE1" stroke="#315F70" stroke-width="0.8"/>
-  <text x="141.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">ZeroSearch (GRPO)</text>
-  <rect x="296.0" y="45" width="23" height="12" rx="1" fill="#A9CBD4" stroke="#315F70" stroke-width="0.8"/>
-  <rect x="296.0" y="45" width="23" height="12" rx="1" fill="url(#diag)"/>
-  <text x="326.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchR1-Instruct (GRPO)</text>
-  <rect x="534.0" y="45" width="23" height="12" rx="1" fill="#7FB2C4" stroke="#315F70" stroke-width="0.8"/>
-  <rect x="534.0" y="45" width="23" height="12" rx="1" fill="url(#cross)"/>
-  <text x="564.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchSkill (GPT-5.4)</text>
-  <rect x="739.0" y="45" width="23" height="12" rx="1" fill="#2F7891" stroke="#315F70" stroke-width="0.8"/>
-  <text x="769.0" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchSkill (Self-Evolved)</text>
+  <rect x="82.5" y="45" width="23" height="12" rx="1" fill="#C8DDE1" stroke="#315F70" stroke-width="0.8"/>
+  <text x="112.5" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">ZeroSearch (GRPO)</text>
+  <rect x="257.5" y="45" width="23" height="12" rx="1" fill="#A9CBD4" stroke="#315F70" stroke-width="0.8"/>
+  <rect x="257.5" y="45" width="23" height="12" rx="1" fill="url(#diag)"/>
+  <text x="287.5" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchR1-Instruct (GRPO)</text>
+  <rect x="482.5" y="45" width="23" height="12" rx="1" fill="#7FB2C4" stroke="#315F70" stroke-width="0.8"/>
+  <rect x="482.5" y="45" width="23" height="12" rx="1" fill="url(#cross)"/>
+  <text x="512.5" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchSkill (GPT-5.4 writes skills)</text>
+  <rect x="772.5" y="45" width="23" height="12" rx="1" fill="#2F7891" stroke="#315F70" stroke-width="0.8"/>
+  <text x="802.5" y="56" text-anchor="start" font-family="Times New Roman, DejaVu Serif, serif" font-size="13" font-weight="400" fill="#222">SearchSkill (Self-Evolved)</text>
   <text x="540" y="91" text-anchor="middle" font-family="Times New Roman, DejaVu Serif, serif" font-size="19" font-weight="700" fill="#222">7B Models</text>
   <line x1="72" x2="1060" y1="312.0" y2="312.0" stroke="#cfcfcf" stroke-width="0.8" stroke-dasharray="4 4"/>
   <text x="61" y="316.0" text-anchor="end" font-family="Times New Roman, DejaVu Serif, serif" font-size="12" font-weight="400" fill="#222">0</text>

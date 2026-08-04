@@ -25,7 +25,7 @@ SearchSkill improves multi-hop exact match with the same Qwen2.5-Instruct backbo
   <img src="assets/results/sft_3b_instruct_main_results.svg" alt="3B-Instruct multi-hop results" width="92%">
 </div>
 
-The figure below reports all seven benchmarks at both model scales, comparing ZeroSearch, SearchR1-Instruct, GPT-5.4-supervised SearchSkill, and the new self-evolved SearchSkill whose Qwen2.5 models generate and evolve their own skills. The reported 7B self-evolved result is the `seed73531` main run; the other two independent seeds are included in the minimal reproduction folder. <code>Avg.</code> is the macro average over all seven datasets.
+The figure below reports all seven benchmarks at both model scales, comparing ZeroSearch, SearchR1-Instruct, SearchSkill (GPT-5.4 writes skills), and the new self-evolved SearchSkill whose Qwen2.5 models generate and evolve their own skills. The reported 7B self-evolved result is the `seed73531` main run; the other two independent seeds are included in the minimal reproduction folder. <code>Avg.</code> is the macro average over all seven datasets.
 
 <div align="center">
   <img src="assets/results/self_evolved_seven_benchmark_results.svg" alt="Self-evolved SearchSkill results on seven benchmarks at 7B and 3B scales" width="96%">

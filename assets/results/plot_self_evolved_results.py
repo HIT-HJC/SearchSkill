@@ -15,7 +15,7 @@ METHODS = [
         "label": "#4F7D8D",
     },
     {
-        "name": "SearchSkill (GPT-5.4)",
+        "name": "SearchSkill (GPT-5.4 writes skills)",
         "fill": "#7FB2C4",
         "pattern": "cross",
         "label": "#2F7891",
@@ -91,7 +91,7 @@ def build_svg():
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}">',
         "  <title>SearchSkill results on seven QA benchmarks</title>",
-        "  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, GPT-5.4-supervised SearchSkill, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>",
+        "  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, SearchSkill with GPT-5.4-written skills, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>",
         "  <defs>",
         '    <pattern id="diag" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">',
         '      <rect width="7" height="7" fill="transparent"/>',
@@ -106,7 +106,7 @@ def build_svg():
         "  " + svg_text(540, 28, "SearchSkill: Seven-Benchmark Results", anchor="middle", size=23, weight=700),
     ]
 
-    legend_widths = [185, 238, 205, 230]
+    legend_widths = [175, 225, 290, 225]
     legend_x = (WIDTH - sum(legend_widths)) / 2
     for method, item_width in zip(METHODS, legend_widths):
         lines.append(

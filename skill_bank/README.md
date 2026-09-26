@@ -2,6 +2,8 @@
 
 This stage builds the final retrieval skill bank used by teacher trajectories, SFT data construction, and RL training.
 
+The API-based rounds below use GPT-5.4 as the skills generator. For local 7B generation, see [`self_evolution/`](self_evolution/README.md): it includes B0-to-B4 discovery, retrieval rollouts, feedback, refinement, and downstream SFT commands.
+
 ## Use Released Bank
 
 ```bash

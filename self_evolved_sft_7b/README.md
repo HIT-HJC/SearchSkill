@@ -10,7 +10,7 @@ Included:
 - Stage 1 skill-execution SFT and Stage 2 select-read-act SFT;
 - seven-benchmark evaluation and the three released seed summaries.
 
-The full B0-to-B4 bank-construction research pipeline is intentionally outside this minimal SFT package. This folder starts from the released final B4 bank so the training path remains short and reproducible.
+The complete B0-to-B4 construction workflow is available in [`skill_bank/self_evolution/`](../skill_bank/self_evolution/README.md). This SFT entry starts from the released B4 by default. Set `SKILL_BANK_PATH` to use a newly evolved bank throughout rollout, Stage 2 data construction, and evaluation, together with a fresh `OUTPUT_ROOT`.
 
 ## 1. Install One Environment
 
@@ -90,6 +90,8 @@ self_evolved_sft_7b/outputs/models/seed73531/stage2
 ```
 
 To reproduce the other stability runs, repeat training with `SEED=74531` and `SEED=42`. The rollout and constructed SFT datasets are reused.
+
+`DATA_ROOT` defaults to `OUTPUT_ROOT/sft_data` and can point to already prepared Stage 1/Stage 2 data. The [3B training entry](../self_evolved_sft_3b/README.md) reuses these exact datasets and the 7B-evolved bank with a 3B policy backbone.
 
 ## 5. Evaluate Seven Tasks
 

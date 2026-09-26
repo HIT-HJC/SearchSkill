@@ -7,24 +7,27 @@ MODEL_PATH="${MODEL_PATH:-Qwen/Qwen2.5-7B-Instruct}"
 SEED="${SEED:-73531}"
 NUM_GPUS="${NUM_GPUS:-4}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-$PACKAGE_DIR/outputs}"
+DATA_ROOT="${DATA_ROOT:-$OUTPUT_ROOT/sft_data}"
+SKILL_BANK_PATH="${SKILL_BANK_PATH:-$PACKAGE_DIR/data/SkillBank_B4_final.md}"
 
-PASSED_TRAJECTORIES="$OUTPUT_ROOT/rollout/merged/trajectories.passed.jsonl"
-STAGE1_DATA="$OUTPUT_ROOT/sft_data/stage1"
-STAGE2_DATA="$OUTPUT_ROOT/sft_data/stage2"
+PASSED_TRAJECTORIES="${PASSED_TRAJECTORIES:-$OUTPUT_ROOT/rollout/merged/trajectories.passed.jsonl}"
+STAGE1_DATA="$DATA_ROOT/stage1"
+STAGE2_DATA="$DATA_ROOT/stage2"
 STAGE1_MODEL="$OUTPUT_ROOT/models/seed${SEED}/stage1"
 STAGE2_MODEL="$OUTPUT_ROOT/models/seed${SEED}/stage2"
 
-test -s "$PASSED_TRAJECTORIES" || {
-  echo "Missing successful rollout data: $PASSED_TRAJECTORIES" >&2
-  echo "Run scripts/run_rollouts.sh first." >&2
-  exit 2
-}
+test -s "$SKILL_BANK_PATH" || { echo "Missing SkillBank: $SKILL_BANK_PATH" >&2; exit 2; }
 
 export TOKENIZERS_PARALLELISM=false
 export PYTHONUNBUFFERED=1
 export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 
 if [[ ! -s "$STAGE1_DATA/train.jsonl" ]]; then
+  test -s "$PASSED_TRAJECTORIES" || {
+    echo "Missing successful rollout data: $PASSED_TRAJECTORIES" >&2
+    echo "Run scripts/run_rollouts.sh first or set DATA_ROOT to prepared SFT data." >&2
+    exit 2
+  }
   "$PYTHON_BIN" "$PACKAGE_DIR/scripts/build_stage1_data.py" \
     --input-path "$PASSED_TRAJECTORIES" \
     --output-dir "$STAGE1_DATA" \
@@ -33,13 +36,17 @@ if [[ ! -s "$STAGE1_DATA/train.jsonl" ]]; then
     --max-retrieved-chars 4000
 fi
 
+test -s "$STAGE1_DATA/eval.jsonl" || { echo "Missing Stage 1 eval data: $STAGE1_DATA/eval.jsonl" >&2; exit 2; }
+
 if [[ ! -s "$STAGE2_DATA/train.jsonl" ]]; then
   "$PYTHON_BIN" "$PACKAGE_DIR/scripts/build_stage2_data.py" \
     --input-train "$STAGE1_DATA/train.jsonl" \
     --input-eval "$STAGE1_DATA/eval.jsonl" \
-    --skill-bank-path "$PACKAGE_DIR/data/SkillBank_B4_final.md" \
+    --skill-bank-path "$SKILL_BANK_PATH" \
     --output-dir "$STAGE2_DATA"
 fi
+
+test -s "$STAGE2_DATA/eval.jsonl" || { echo "Missing Stage 2 eval data: $STAGE2_DATA/eval.jsonl" >&2; exit 2; }
 
 if [[ ! -s "$STAGE1_MODEL/adapter_model.safetensors" ]]; then
   "$PYTHON_BIN" -m torch.distributed.run --nproc_per_node="$NUM_GPUS" \

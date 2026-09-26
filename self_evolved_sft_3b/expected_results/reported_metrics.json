@@ -1,0 +1,19 @@
+{
+  "model": "Qwen2.5-3B-Instruct",
+  "skill_generator": "Qwen2.5-7B-Instruct",
+  "trajectory_generator": "Qwen2.5-7B-Instruct",
+  "training_seed": 42,
+  "metric": "strict_em_percent",
+  "source": "assets/results/plot_self_evolved_results.py, 3B panel, SearchSkill row",
+  "artifact_type": "reported aggregate metrics; not per-example evaluation traces",
+  "datasets": {
+    "nq": 35.8,
+    "triviaqa": 53.9,
+    "popqa": 43.9,
+    "hotpotqa": 39.5,
+    "2wiki": 35.5,
+    "musique": 11.5,
+    "bamboogle": 24.0
+  },
+  "macro_em_percent": 34.871428571428574
+}

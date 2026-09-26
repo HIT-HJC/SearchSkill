@@ -10,7 +10,10 @@ GPU_IDS_CSV="${GPU_IDS_CSV:-0}"
 ROLLOUT_SEED="${ROLLOUT_SEED:-42}"
 MAX_EXAMPLES="${MAX_EXAMPLES:-0}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-$PACKAGE_DIR/outputs}"
+SKILL_BANK_PATH="${SKILL_BANK_PATH:-$PACKAGE_DIR/data/SkillBank_B4_final.md}"
 ROLLOUT_ROOT="$OUTPUT_ROOT/rollout"
+
+test -s "$SKILL_BANK_PATH" || { echo "Missing SkillBank: $SKILL_BANK_PATH" >&2; exit 2; }
 
 export TOKENIZERS_PARALLELISM=false
 export PYTHONUNBUFFERED=1
@@ -47,7 +50,7 @@ for worker in "${!GPU_IDS[@]}"; do
       name="$(printf '%02d' "$shard")"
       CUDA_VISIBLE_DEVICES="$gpu" "$PYTHON_BIN" "$PACKAGE_DIR/scripts/run_rollout.py" \
         --model-path "$MODEL_PATH" \
-        --skill-bank-path "$PACKAGE_DIR/data/SkillBank_B4_final.md" \
+        --skill-bank-path "$SKILL_BANK_PATH" \
         --manifest-path "$PACKAGE_DIR/data/manifest/shard_${name}.jsonl" \
         --output-dir "$ROLLOUT_ROOT/shards/shard_${name}" \
         --retriever-host "$RETRIEVER_HOST" \

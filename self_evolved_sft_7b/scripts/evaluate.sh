@@ -7,6 +7,7 @@ PYTHON_BIN="${PYTHON_BIN:-python}"
 MODEL_PATH="${MODEL_PATH:-Qwen/Qwen2.5-7B-Instruct}"
 SEED="${SEED:-73531}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-$PACKAGE_DIR/outputs}"
+SKILL_BANK_PATH="${SKILL_BANK_PATH:-$PACKAGE_DIR/data/SkillBank_B4_final.md}"
 ADAPTER_PATH="${ADAPTER_PATH:-$OUTPUT_ROOT/models/seed${SEED}/stage2}"
 BENCHMARK_SPLIT="${BENCHMARK_SPLIT:-dev}"
 RETRIEVER_HOST="${RETRIEVER_HOST:-127.0.0.1}"
@@ -14,6 +15,8 @@ RETRIEVER_PORT="${RETRIEVER_PORT:-8000}"
 GPU_ID="${GPU_ID:-0}"
 MAX_SAMPLES="${MAX_SAMPLES:-0}"
 EVAL_ROOT="$OUTPUT_ROOT/eval/seed${SEED}"
+
+test -s "$SKILL_BANK_PATH" || { echo "Missing SkillBank: $SKILL_BANK_PATH" >&2; exit 2; }
 
 if [[ "$BENCHMARK_SPLIT" != "dev" && "$BENCHMARK_SPLIT" != "full" ]]; then
   echo "BENCHMARK_SPLIT must be dev or full" >&2
@@ -56,7 +59,7 @@ for dataset in nq triviaqa popqa hotpotqa 2wiki musique bamboogle; do
       --model-path "$MODEL_PATH" \
       --adapter-path "$ADAPTER_PATH" \
       --data-path "$REPO_ROOT/benchmarks/$BENCHMARK_SPLIT/$dataset.jsonl" \
-      --skill-bank-path "$PACKAGE_DIR/data/SkillBank_B4_final.md" \
+      --skill-bank-path "$SKILL_BANK_PATH" \
       --dataset-tag "$dataset" \
       --retriever-host "$RETRIEVER_HOST" \
       --retriever-port "$RETRIEVER_PORT" \

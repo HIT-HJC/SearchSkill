@@ -25,10 +25,10 @@ def load_corpus(corpus_path: str):
 def read_jsonl(file_path):
     data = []
     
-    with open(file_path, "r") as f:
-        readin = f.readlines()
-        for line in readin:
-            data.append(json.loads(line))
+    with open(file_path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                data.append(json.loads(line))
     return data
 
 
@@ -324,6 +324,8 @@ def get_retriever(config):
 
 
 def get_dataset(config):
+    if os.path.isfile(config.dataset_path) and config.dataset_path.endswith('.jsonl'):
+        return read_jsonl(config.dataset_path)
     jsonl_path = os.path.join(config.dataset_path, f'{config.data_split}.jsonl')
     parquet_path = os.path.join(config.dataset_path, f'{config.data_split}.parquet')
 
@@ -349,7 +351,8 @@ if __name__ == '__main__':
     parser.add_argument('--retrieval_topk', type=int, default=10)
     parser.add_argument('--index_path', type=str, default=None)
     parser.add_argument('--corpus_path', type=str)
-    parser.add_argument('--dataset_path', default=None, type=str)
+    parser.add_argument('--dataset_path', required=True, help="JSONL file or dataset directory")
+    parser.add_argument('--output_dir', help="Directory for the retrieval results")
 
     parser.add_argument('--faiss_gpu', default=True, type=bool)
     parser.add_argument('--data_split', default="train", type=str)
@@ -367,13 +370,14 @@ if __name__ == '__main__':
     # load dataset
     all_split = get_dataset(args)
     
-    input_query = [sample['question'] for sample in all_split[:512]]
+    input_query = [sample['question'] for sample in all_split]
     
     # initialize the retriever and conduct retrieval
     retriever = get_retriever(args)
     print('Start Retrieving ...')    
     results, scores = retriever.batch_search(input_query, return_score=True)
-    out_dir = config.dataset_path if hasattr(args, 'dataset_path') else '.'
+    out_dir = args.output_dir or (args.dataset_path if os.path.isdir(args.dataset_path)
+                                  else os.path.dirname(os.path.abspath(args.dataset_path)))
     os.makedirs(out_dir, exist_ok=True)
     out_fp = os.path.join(out_dir, f"retrieval_{args.retrieval_method}_top{args.retrieval_topk}.jsonl")
     with open(out_fp, "w", encoding="utf-8") as f:

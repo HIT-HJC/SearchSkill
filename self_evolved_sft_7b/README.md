@@ -93,19 +93,20 @@ To reproduce the other stability runs, repeat training with `SEED=74531` and `SE
 
 ## 5. Evaluate Seven Tasks
 
-The `dev` split matches the reported evaluation panels: 1,000 examples each for NQ, TriviaQA, and PopQA; 200 each for HotpotQA, 2Wiki, and MuSiQue; and 125 for Bamboogle.
-
 ```bash
 export MODEL_PATH="Qwen/Qwen2.5-7B-Instruct"
 export ADAPTER_PATH="$PWD/self_evolved_sft_7b/outputs/models/seed73531/stage2"
-export BENCHMARK_SPLIT=dev
 export GPU_ID=0
 export SEED=73531
 
 bash self_evolved_sft_7b/scripts/evaluate.sh
 ```
 
-The combined result is saved as `self_evolved_sft_7b/outputs/eval/seed73531/all_summary.json`. Compare it with `expected_results/seed73531.json`.
+To reproduce `expected_results/seed73531.json`, run the following command.
+
+```bash
+BENCHMARK_SPLIT=toolstar bash self_evolved_sft_7b/scripts/evaluate.sh
+```
 
 ## Released 7B Result
 

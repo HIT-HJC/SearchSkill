@@ -1,6 +1,6 @@
 # Reinforcement Learning
 
-This stage optimizes the SearchSkill policy after SFT. The repository includes RL source JSONL and parquet data, but not trained checkpoints or run logs.
+For the 3B model with the self-evolved SkillBank, see [SearchSkill-skillRL-3b-Instruct](skill_grpo/README.md). The following instructions cover VERL training.
 
 ## Inputs
 
@@ -41,6 +41,5 @@ All wrapper defaults can be overridden with environment variables such as `DATA_
 Install `requirements-eval.txt`, start the retriever server from the root README, and set `MODEL_PATH` to a local dense checkpoint or a released Hugging Face model id from [https://huggingface.co/HJCHJC](https://huggingface.co/HJCHJC). The launcher defaults to one GPU; override `SHARD_COUNT` and `GPU_IDS_CSV` for multi-GPU evaluation.
 
 ```bash
-MODEL_PATH="<checkpoint_or_model>" BENCHMARK_SPLIT=dev bash reinforcement_learning/scripts/evaluate_policy.sh nq
-MODEL_PATH="<checkpoint_or_model>" BENCHMARK_SPLIT=full bash reinforcement_learning/scripts/evaluate_policy.sh all
+MODEL_PATH="<checkpoint_or_model>" bash reinforcement_learning/scripts/evaluate_policy.sh all
 ```

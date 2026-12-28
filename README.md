@@ -10,10 +10,12 @@
 [SearchSkill-SFT-7B-Base](https://huggingface.co/HJCHJC/SearchSkill-SFT-7B-Base) |
 [SearchSkill-RL-7B-Instruct-GRPO](https://huggingface.co/HJCHJC/SearchSkill-RL-7B-Instruct-GRPO) |
 [SearchSkill-RL-7B-Base-GRPO](https://huggingface.co/HJCHJC/SearchSkill-RL-7B-Base-GRPO)
+<br>
+[SearchSkill-skillRL-3b-Instruct](https://huggingface.co/HJCHJC/SearchSkill-skillRL-3b-Instruct)
 
 </div>
 
-SearchSkill teaches language models to use search tools through an evolving SkillBank. This repository keeps the code and data needed to inspect the pipeline, rebuild training data, train SFT/RL policies, and evaluate on the included dev/full benchmark splits.
+SearchSkill teaches language models to use search tools through an evolving SkillBank.
 
 ## Main Results
 
@@ -33,6 +35,16 @@ The figure below reports all seven benchmarks at both model scales, comparing Ze
 
 The minimal 7B self-evolved SFT reproduction is available in [`self_evolved_sft_7b/`](self_evolved_sft_7b/README.md).
 
+### Skill RL on Qwen2.5-3B-Instruct
+
+With self-generated skills and skill-framework RL, SearchSkill reaches **38.13%** macro EM across seven benchmarks, **4.99 points** above Search-R1-Instruct.
+
+<div align="center">
+  <img src="assets/results/skill_grpo_3b_results.svg" alt="3B macro EM across seven benchmarks. Search-R1-Instruct 33.14%, SearchSkill with self-generated skills 34.87%, GPT-5.4 skills 36.94%, and self-generated skills plus skill-framework RL 38.13%." width="96%">
+</div>
+
+[Model weights](https://huggingface.co/HJCHJC/SearchSkill-skillRL-3b-Instruct) · [Training and evaluation](reinforcement_learning/skill_grpo/README.md) · [Checkpoint results](reinforcement_learning/skill_grpo/README.md#results)
+
 ## Repository Layout
 
 - `data_preparation/`: sampled training data, profiling reports, and sampling scripts.
@@ -41,7 +53,7 @@ The minimal 7B self-evolved SFT reproduction is available in [`self_evolved_sft_
 - `supervised_finetuning/`: SFT data builders, LoRA training wrappers, and merge script.
 - `self_evolved_sft_7b/`: minimal 7B self-evolved rollout, two-stage SFT, and seven-task evaluation reproduction.
 - `reinforcement_learning/`: RL data builder, training wrappers, and benchmark evaluation launcher.
-- `benchmarks/`: public `dev/` and `full/` test JSONL files.
+- [`benchmarks/`](benchmarks/README.md) contains the evaluation datasets.
 - `external/runtime_patch/`: SearchSkill-specific files to overlay into a compatible VERL-style RL runtime.
 
 ## 1. Install
@@ -114,8 +126,7 @@ Key code:
 - `data_preparation/sample_singlehop_train.py`
 - `data_preparation/sample_multihop_train.py`
 - `data_preparation/samples/*/train_sample_*.jsonl`
-- `benchmarks/dev/*.jsonl`
-- `benchmarks/full/*.jsonl`
+- [Benchmark files and sample counts](benchmarks/README.md)
 
 ## 4. Build Or Reuse The SkillBank
 
@@ -234,7 +245,9 @@ Other released wrappers are available for 3B/7B base and instruct backbones:
 
 ## 7. Run RL
 
-RL training requires a compatible VERL-style runtime. Overlay the runtime patch first:
+For the 3B self-evolved SkillBank, see [SearchSkill-skillRL-3b-Instruct](reinforcement_learning/skill_grpo/README.md).
+
+For the VERL training pipeline, overlay the runtime patch first:
 
 ```bash
 cp -r external/runtime_patch/* "<rl_runtime>/"
@@ -273,38 +286,21 @@ Key code:
 
 ## 8. Evaluate
 
-You can evaluate either a local checkpoint or one of the released Hugging Face SearchSkill models. Keep the retriever server running, then run a dev split:
+With the retriever running, evaluate all seven datasets.
 
 ```bash
 export MODEL_PATH="HJCHJC/SearchSkill-SFT-7B-Instruct"
-export BENCHMARK_SPLIT=dev
-export SHARD_COUNT=1
-export GPU_IDS_CSV=0
-
-bash reinforcement_learning/scripts/evaluate_policy.sh nq
+bash reinforcement_learning/scripts/evaluate_policy.sh all
 ```
 
-Run all dev benchmarks:
-
-```bash
-MODEL_PATH="$MODEL_PATH" BENCHMARK_SPLIT=dev bash reinforcement_learning/scripts/evaluate_policy.sh all
-```
-
-Run full benchmarks:
-
-```bash
-MODEL_PATH="$MODEL_PATH" BENCHMARK_SPLIT=full bash reinforcement_learning/scripts/evaluate_policy.sh all
-```
-
-The evaluation output is written under `eval/<run_name>/`. The launcher supports `all`, `singlehop`, `multihop`, or a single dataset name: `nq`, `triviaqa`, `popqa`, `hotpotqa`, `2wiki`, `musique`, or `bamboogle`.
+The launcher accepts `all`, `singlehop`, `multihop`, or a single dataset name. Results are saved under `eval/<run_name>/`.
 
 Key code:
 
 - `reinforcement_learning/scripts/evaluate_policy.sh`
 - `skill_bank/nq_eval/eval_nq_qwen_skillbank.py`
 - `skill_bank/nq_eval/eval_common.py`
-- `benchmarks/dev/*.jsonl`
-- `benchmarks/full/*.jsonl`
+- [`benchmarks/`](benchmarks/README.md)
 
 ## Notes
 

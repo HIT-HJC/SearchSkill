@@ -10,7 +10,8 @@ SKILL_BANK_PATH="${SKILL_BANK_PATH:-$ROOT/skill_bank/round_4_musique/outputs/fin
 MODEL_PATH="${MODEL_PATH:-}"
 ADAPTER_PATH="${ADAPTER_PATH:-}"
 RUN_NAME="${RUN_NAME:-policy_eval_$(date +%m%d_%H%M)}"
-EVAL_ROOT="${EVAL_ROOT:-$ROOT/eval/$RUN_NAME}"
+source "$ROOT/benchmarks/resolve.sh"
+EVAL_ROOT="${EVAL_ROOT:-$ROOT/eval/$RUN_NAME}/$BENCHMARK_LABEL"
 
 RETRIEVER_HOST="${RETRIEVER_HOST:-127.0.0.1}"
 RETRIEVER_PORT="${RETRIEVER_PORT:-8000}"
@@ -23,7 +24,6 @@ GPU_IDS_CSV="${GPU_IDS_CSV:-0}"
 MAX_SAMPLES_MULTI="${MAX_SAMPLES_MULTI:-}"
 MAX_SAMPLES_SINGLE="${MAX_SAMPLES_SINGLE:-}"
 DATASET_ARG="${1:-all}"
-BENCHMARK_SPLIT="${BENCHMARK_SPLIT:-dev}"
 
 if [[ -z "$MODEL_PATH" ]]; then
   if [[ -f "$ROOT/reinforcement_learning/runs/latest_run_path.txt" ]]; then
@@ -59,19 +59,6 @@ preflight_retriever() {
   fi
 }
 
-data_src_for() {
-  case "$1" in
-    hotpotqa) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/hotpotqa.jsonl" ;;
-    2wiki) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/2wiki.jsonl" ;;
-    musique) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/musique.jsonl" ;;
-    bamboogle) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/bamboogle.jsonl" ;;
-    nq) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/nq.jsonl" ;;
-    triviaqa) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/triviaqa.jsonl" ;;
-    popqa) echo "$ROOT/benchmarks/$BENCHMARK_SPLIT/popqa.jsonl" ;;
-    *) return 1 ;;
-  esac
-}
-
 max_samples_for() {
   case "$1" in
     hotpotqa|2wiki|musique|bamboogle) echo "$MAX_SAMPLES_MULTI" ;;
@@ -82,11 +69,7 @@ max_samples_for() {
 run_one_dataset() {
   local dataset_tag="$1"
   local data_src
-  data_src="$(data_src_for "$dataset_tag")"
-  if [[ ! -f "$data_src" ]]; then
-    echo "Missing data source for $dataset_tag: $data_src" >&2
-    exit 2
-  fi
+  data_src="$(benchmark_path "$dataset_tag")"
 
   local root="$EVAL_ROOT/$dataset_tag"
   local data_path="$root/data/${dataset_tag}.jsonl"

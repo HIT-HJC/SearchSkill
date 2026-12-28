@@ -8,17 +8,13 @@ MODEL_PATH="${MODEL_PATH:-Qwen/Qwen2.5-7B-Instruct}"
 SEED="${SEED:-73531}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-$PACKAGE_DIR/outputs}"
 ADAPTER_PATH="${ADAPTER_PATH:-$OUTPUT_ROOT/models/seed${SEED}/stage2}"
-BENCHMARK_SPLIT="${BENCHMARK_SPLIT:-dev}"
+source "$REPO_ROOT/benchmarks/resolve.sh"
 RETRIEVER_HOST="${RETRIEVER_HOST:-127.0.0.1}"
 RETRIEVER_PORT="${RETRIEVER_PORT:-8000}"
 GPU_ID="${GPU_ID:-0}"
 MAX_SAMPLES="${MAX_SAMPLES:-0}"
-EVAL_ROOT="$OUTPUT_ROOT/eval/seed${SEED}"
+EVAL_ROOT="$OUTPUT_ROOT/eval/seed${SEED}/$BENCHMARK_LABEL"
 
-if [[ "$BENCHMARK_SPLIT" != "dev" && "$BENCHMARK_SPLIT" != "full" ]]; then
-  echo "BENCHMARK_SPLIT must be dev or full" >&2
-  exit 2
-fi
 test -s "$ADAPTER_PATH/adapter_model.safetensors" || {
   echo "Missing Stage 2 adapter: $ADAPTER_PATH" >&2
   exit 2
@@ -45,6 +41,7 @@ print(f"retriever_ok {url}")
 PY
 
 for dataset in nq triviaqa popqa hotpotqa 2wiki musique bamboogle; do
+  data_path="$(benchmark_path "$dataset")"
   out="$EVAL_ROOT/$dataset"
   mkdir -p "$out"
   extra_args=()
@@ -55,7 +52,7 @@ for dataset in nq triviaqa popqa hotpotqa 2wiki musique bamboogle; do
     "$REPO_ROOT/skill_bank/nq_eval/eval_nq_qwen_skillbank.py" \
       --model-path "$MODEL_PATH" \
       --adapter-path "$ADAPTER_PATH" \
-      --data-path "$REPO_ROOT/benchmarks/$BENCHMARK_SPLIT/$dataset.jsonl" \
+      --data-path "$data_path" \
       --skill-bank-path "$PACKAGE_DIR/data/SkillBank_B4_final.md" \
       --dataset-tag "$dataset" \
       --retriever-host "$RETRIEVER_HOST" \

@@ -85,13 +85,8 @@ def svg_text(x, y, text, *, anchor="start", size=13, weight=400, fill="#222"):
     )
 
 
-def build_svg():
-    lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}">',
-        "  <title>SearchSkill results on seven QA benchmarks</title>",
-        "  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, SearchSkill with GPT-5.4-written skills, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>",
+def svg_patterns():
+    return [
         "  <defs>",
         '    <pattern id="diag" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">',
         '      <rect width="7" height="7" fill="transparent"/>',
@@ -102,6 +97,17 @@ def build_svg():
         '      <path d="M0,0 L7,7 M7,0 L0,7" stroke="#174D61" stroke-width="0.9" opacity="0.58"/>',
         "    </pattern>",
         "  </defs>",
+    ]
+
+
+def build_svg():
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
+        f'viewBox="0 0 {WIDTH} {HEIGHT}">',
+        "  <title>SearchSkill results on seven QA benchmarks</title>",
+        "  <desc>Two panels compare ZeroSearch, SearchR1-Instruct, SearchSkill with GPT-5.4-written skills, and self-evolved SearchSkill at 7B and 3B scales on three single-hop and four multi-hop benchmarks, followed by the seven-task macro average.</desc>",
+        *svg_patterns(),
         '  <rect width="100%" height="100%" fill="white"/>',
         "  " + svg_text(540, 28, "SearchSkill: Seven-Benchmark Results", anchor="middle", size=23, weight=700),
     ]

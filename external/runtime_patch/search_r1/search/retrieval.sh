@@ -7,7 +7,15 @@ DATA_NAME="${DATA_NAME:-nq}"
 SPLIT="${SPLIT:-test}"
 TOPK="${TOPK:-3}"
 
-DATASET_PATH="${DATASET_PATH:-$ROOT/benchmarks/dev/${DATA_NAME}.jsonl}"
+if [[ -z "${DATASET_PATH:-}" ]]; then
+  source "$ROOT/benchmarks/resolve.sh"
+  DATASET_PATH="$(benchmark_path "$DATA_NAME")"
+  OUTPUT_DIR="${OUTPUT_DIR:-$ROOT/eval/retrieval/$BENCHMARK_LABEL/$DATA_NAME}"
+fi
+output_args=()
+if [[ -n "${OUTPUT_DIR:-}" ]]; then
+  output_args+=(--output_dir "$OUTPUT_DIR")
+fi
 INDEX_PATH="${INDEX_PATH:-<retriever_index_dir>}"
 CORPUS_PATH="${CORPUS_PATH:-<retriever_corpus_path>}"
 MODEL_PATH="${MODEL_PATH:-<retriever_model_path>}"
@@ -22,6 +30,7 @@ python "$RUNTIME_ROOT/search_r1/search/retrieval.py" \
   --index_path "${INDEX_PATH}" \
   --corpus_path "${CORPUS_PATH}" \
   --dataset_path "${DATASET_PATH}" \
+  "${output_args[@]}" \
   --data_split "${SPLIT}" \
   --retrieval_model_path "${MODEL_PATH}" \
   --retrieval_pooling_method mean \

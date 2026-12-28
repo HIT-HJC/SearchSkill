@@ -1,0 +1,7 @@
+# Linux, Python 3.11. vLLM V0 is required for in-process policy synchronization.
+torch==2.6.0
+vllm==0.8.1
+transformers==4.57.1
+accelerate==1.10.1
+requests==2.32.3
+safetensors==0.6.2

@@ -33,7 +33,7 @@ from eval_common import (  # noqa: E402
 
 
 DEFAULT_MODEL_PATH = ""
-DEFAULT_DATA_PATH = "eval/nq_b0_b1/data/nq_dev_sample100_seed42.jsonl"
+DEFAULT_DATA_PATH = str(Path(__file__).resolve().parents[2] / "benchmarks" / "dev" / "nq.jsonl")
 DEFAULT_SKILL_BANK_PATH = "skill_bank/inputs/seed_skill_bank.md"
 
 SYSTEM_PROMPT = (

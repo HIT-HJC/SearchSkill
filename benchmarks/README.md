@@ -1,37 +1,25 @@
 # Benchmarks
 
-This directory only contains JSONL test files used for quick public evaluation.
+| Dataset | [Tool-Star](dev/) | [Our expansion](expanded/) per batch |
+|---|---:|---:|
+| NQ | 1,000 | 1,000 |
+| TriviaQA | 1,000 | 1,000 |
+| PopQA | 1,000 | 1,000 |
+| HotpotQA | 200 | 1,000 |
+| 2WikiMultiHopQA | 200 | 1,000 |
+| MuSiQue | 200 | 705 |
+| Bamboogle | 125 | 125 |
+| **Total** | **3,725** | **5,830** |
 
-```text
-benchmarks/
-  dev/
-    nq.jsonl
-    triviaqa.jsonl
-    popqa.jsonl
-    hotpotqa.jsonl
-    2wiki.jsonl
-    musique.jsonl
-    bamboogle.jsonl
-  full/
-    nq.jsonl
-    triviaqa.jsonl
-    popqa.jsonl
-    hotpotqa.jsonl
-    2wiki.jsonl
-    musique.jsonl
-    bamboogle.jsonl
-```
+The 200-question samples come from the official Tool-Star release. We drew the larger samples at random from the corresponding development sets.
 
-Run dev tests:
+Run from the repository root with the [retriever](../README.md#2-start-the-retriever) running.
 
 ```bash
-MODEL_PATH="<model_or_checkpoint>" BENCHMARK_SPLIT=dev bash reinforcement_learning/scripts/evaluate_policy.sh nq
+export MODEL_PATH="HJCHJC/SearchSkill-SFT-7B-Instruct"
+bash reinforcement_learning/scripts/evaluate_policy.sh all
+BENCHMARK_BATCH=2 bash reinforcement_learning/scripts/evaluate_policy.sh multihop
+BENCHMARK_SPLIT=toolstar bash reinforcement_learning/scripts/evaluate_policy.sh all
 ```
 
-Before running eval, install `requirements-eval.txt`, provide a local checkpoint or Hugging Face model id in `MODEL_PATH`, and start the retriever server described in the root README. The launcher defaults to one GPU; override `SHARD_COUNT` and `GPU_IDS_CSV` for multi-GPU evaluation.
-
-Run full tests:
-
-```bash
-MODEL_PATH="<model_or_checkpoint>" BENCHMARK_SPLIT=full bash reinforcement_learning/scripts/evaluate_policy.sh all
-```
+`BENCHMARK_BATCH` accepts `1` (default), `2` or `3`. `BENCHMARK_SPLIT` accepts `expanded` (default), `toolstar` (alias `dev`) or [`full`](full/).

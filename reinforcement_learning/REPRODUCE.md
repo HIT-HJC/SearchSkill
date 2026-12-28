@@ -1,6 +1,6 @@
 # Step 5: RL And Test
 
-For the full flow, start with `../REPRODUCE.md`.
+For the full flow, start with [the reproduction guide](../REPRODUCE.md). The 3B [skill-aware GRPO](skill_grpo/README.md) has its own training and evaluation commands.
 
 ## Prepare
 
@@ -37,6 +37,5 @@ bash reinforcement_learning/scripts/train_7b_instruct.sh
 Install `requirements-eval.txt`, start the retriever server from the root README, and set `MODEL_PATH` to a local dense checkpoint or a released Hugging Face model id from [https://huggingface.co/HJCHJC](https://huggingface.co/HJCHJC). The launcher defaults to one GPU; override `SHARD_COUNT` and `GPU_IDS_CSV` for multi-GPU evaluation.
 
 ```bash
-MODEL_PATH="<checkpoint_or_model>" BENCHMARK_SPLIT=dev bash reinforcement_learning/scripts/evaluate_policy.sh nq
-MODEL_PATH="<checkpoint_or_model>" BENCHMARK_SPLIT=full bash reinforcement_learning/scripts/evaluate_policy.sh all
+MODEL_PATH="<checkpoint_or_model>" bash reinforcement_learning/scripts/evaluate_policy.sh all
 ```

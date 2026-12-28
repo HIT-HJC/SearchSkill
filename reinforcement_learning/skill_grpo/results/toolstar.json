@@ -1,0 +1,199 @@
+{
+  "model": "Qwen2.5-3B-Instruct",
+  "split": "toolstar",
+  "n": 3725,
+  "checkpoints": [
+    {
+      "step": 0,
+      "macro_em": 34.5714,
+      "macro_f1": 43.0027,
+      "searches_per_question": 2.422,
+      "datasets": {
+        "nq": {
+          "n": 1000,
+          "correct": 352,
+          "em": 35.2,
+          "f1": 43.8995,
+          "searches": 2022,
+          "searches_per_question": 2.022
+        },
+        "triviaqa": {
+          "n": 1000,
+          "correct": 541,
+          "em": 54.1,
+          "f1": 61.795,
+          "searches": 2300,
+          "searches_per_question": 2.3
+        },
+        "popqa": {
+          "n": 1000,
+          "correct": 434,
+          "em": 43.4,
+          "f1": 52.484,
+          "searches": 2264,
+          "searches_per_question": 2.264
+        },
+        "hotpotqa": {
+          "n": 200,
+          "correct": 78,
+          "em": 39,
+          "f1": 49.3873,
+          "searches": 617,
+          "searches_per_question": 3.085
+        },
+        "2wiki": {
+          "n": 200,
+          "correct": 70,
+          "em": 35,
+          "f1": 42.7164,
+          "searches": 735,
+          "searches_per_question": 3.675
+        },
+        "musique": {
+          "n": 200,
+          "correct": 21,
+          "em": 10.5,
+          "f1": 16.4159,
+          "searches": 709,
+          "searches_per_question": 3.545
+        },
+        "bamboogle": {
+          "n": 125,
+          "correct": 31,
+          "em": 24.8,
+          "f1": 34.3207,
+          "searches": 375,
+          "searches_per_question": 3
+        }
+      }
+    },
+    {
+      "step": 80,
+      "macro_em": 35.7714,
+      "macro_f1": 44.7557,
+      "searches_per_question": 1.1933,
+      "datasets": {
+        "nq": {
+          "n": 1000,
+          "correct": 362,
+          "em": 36.2,
+          "f1": 44.6311,
+          "searches": 1050,
+          "searches_per_question": 1.05
+        },
+        "triviaqa": {
+          "n": 1000,
+          "correct": 577,
+          "em": 57.7,
+          "f1": 65.6948,
+          "searches": 1204,
+          "searches_per_question": 1.204
+        },
+        "popqa": {
+          "n": 1000,
+          "correct": 444,
+          "em": 44.4,
+          "f1": 52.2326,
+          "searches": 1038,
+          "searches_per_question": 1.038
+        },
+        "hotpotqa": {
+          "n": 200,
+          "correct": 70,
+          "em": 35,
+          "f1": 47.2099,
+          "searches": 265,
+          "searches_per_question": 1.325
+        },
+        "2wiki": {
+          "n": 200,
+          "correct": 76,
+          "em": 38,
+          "f1": 44.5383,
+          "searches": 266,
+          "searches_per_question": 1.33
+        },
+        "musique": {
+          "n": 200,
+          "correct": 27,
+          "em": 13.5,
+          "f1": 21.6492,
+          "searches": 410,
+          "searches_per_question": 2.05
+        },
+        "bamboogle": {
+          "n": 125,
+          "correct": 32,
+          "em": 25.6,
+          "f1": 37.334,
+          "searches": 212,
+          "searches_per_question": 1.696
+        }
+      }
+    },
+    {
+      "step": 400,
+      "macro_em": 38.1286,
+      "macro_f1": 46.4471,
+      "searches_per_question": 1.0932,
+      "datasets": {
+        "nq": {
+          "n": 1000,
+          "correct": 403,
+          "em": 40.3,
+          "f1": 48.1364,
+          "searches": 1002,
+          "searches_per_question": 1.002
+        },
+        "triviaqa": {
+          "n": 1000,
+          "correct": 601,
+          "em": 60.1,
+          "f1": 68.0937,
+          "searches": 1005,
+          "searches_per_question": 1.005
+        },
+        "popqa": {
+          "n": 1000,
+          "correct": 484,
+          "em": 48.4,
+          "f1": 56.0673,
+          "searches": 1011,
+          "searches_per_question": 1.011
+        },
+        "hotpotqa": {
+          "n": 200,
+          "correct": 73,
+          "em": 36.5,
+          "f1": 47.1528,
+          "searches": 228,
+          "searches_per_question": 1.14
+        },
+        "2wiki": {
+          "n": 200,
+          "correct": 86,
+          "em": 43,
+          "f1": 48.669,
+          "searches": 289,
+          "searches_per_question": 1.445
+        },
+        "musique": {
+          "n": 200,
+          "correct": 26,
+          "em": 13,
+          "f1": 22.7947,
+          "searches": 348,
+          "searches_per_question": 1.74
+        },
+        "bamboogle": {
+          "n": 125,
+          "correct": 32,
+          "em": 25.6,
+          "f1": 34.2159,
+          "searches": 189,
+          "searches_per_question": 1.512
+        }
+      }
+    }
+  ]
+}

@@ -151,6 +151,8 @@ python supervised_finetuning/scripts/merge_lora.py \
 
 ## 6. RL
 
+For the 3B self-evolved model, follow [skill-aware GRPO](reinforcement_learning/skill_grpo/README.md). The commands below use VERL.
+
 Build RL data:
 
 ```bash
@@ -170,11 +172,8 @@ bash reinforcement_learning/scripts/train_7b_instruct.sh
 
 ## 7. Test
 
-Use the included benchmark splits:
-
 ```bash
-MODEL_PATH="<checkpoint_or_model>" BENCHMARK_SPLIT=dev bash reinforcement_learning/scripts/evaluate_policy.sh nq
-MODEL_PATH="<checkpoint_or_model>" BENCHMARK_SPLIT=full bash reinforcement_learning/scripts/evaluate_policy.sh all
+MODEL_PATH="<checkpoint_or_model>" bash reinforcement_learning/scripts/evaluate_policy.sh all
 ```
 
-`MODEL_PATH` can be a local dense checkpoint directory or a released Hugging Face model id from [https://huggingface.co/HJCHJC](https://huggingface.co/HJCHJC). `BENCHMARK_SPLIT` must be `dev` or `full`. Start the retriever server first; the eval launcher defaults to one GPU and can be expanded with `SHARD_COUNT` and `GPU_IDS_CSV`.
+Set `MODEL_PATH` to a local checkpoint or a [released model](https://huggingface.co/HJCHJC). Start the retriever first.

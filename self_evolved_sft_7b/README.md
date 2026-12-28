@@ -8,9 +8,9 @@ Included:
 - the exact 8,000-example rollout manifest;
 - local 7B trajectory generation and filtering;
 - Stage 1 skill-execution SFT and Stage 2 select-read-act SFT;
-- seven-benchmark evaluation and the three released seed summaries.
+- evaluation on seven benchmarks and results for three random seeds.
 
-The full B0-to-B4 bank-construction research pipeline is intentionally outside this minimal SFT package. This folder starts from the released final B4 bank so the training path remains short and reproducible.
+Training starts from the final B4 SkillBank. You can skip the B0–B4 construction steps.
 
 ## 1. Install One Environment
 
@@ -25,7 +25,7 @@ python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/
 python -m pip install -r self_evolved_sft_7b/requirements.txt
 ```
 
-The released run used Python 3.10, PyTorch 2.6.0, Transformers 4.57.1, Datasets 3.4.1, PEFT 0.15.0, and Accelerate 1.10.1.
+We used Python 3.10, PyTorch 2.6.0, Transformers 4.57.1, Datasets 3.4.1, PEFT 0.15.0, and Accelerate 1.10.1.
 
 ## 2. Start the Retriever
 
@@ -72,7 +72,7 @@ The script resumes completed records and writes generated files under `self_evol
 
 ## 4. Run Two-Stage SFT
 
-The default seed is the main reported seed, 73531. The released configuration used four GPUs:
+The main run used four GPUs and the default seed of 73531.
 
 ```bash
 export MODEL_PATH="Qwen/Qwen2.5-7B-Instruct"
@@ -108,7 +108,7 @@ To reproduce `expected_results/seed73531.json`, run the following command.
 BENCHMARK_SPLIT=toolstar bash self_evolved_sft_7b/scripts/evaluate.sh
 ```
 
-## Released 7B Result
+## 7B Results
 
 | Seed | NQ | TriviaQA | PopQA | HotpotQA | 2Wiki | MuSiQue | Bamboogle | Avg. |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|

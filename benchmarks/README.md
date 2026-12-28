@@ -11,7 +11,7 @@
 | Bamboogle | 125 | 125 |
 | **Total** | **3,725** | **5,830** |
 
-The 200-question samples come from the official Tool-Star release. We drew the larger samples at random from the corresponding development sets.
+The 200-question samples come from the official Tool-Star benchmarks. We drew the larger samples at random from the corresponding development sets.
 
 Run from the repository root with the [retriever](../README.md#2-start-the-retriever) running.
 

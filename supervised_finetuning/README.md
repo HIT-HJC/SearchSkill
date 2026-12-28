@@ -6,7 +6,7 @@ This stage trains the two-stage SearchSkill policy before reinforcement learning
 
 - `data/stage1/`: stage-one skill-context training and evaluation messages.
 - `data/stage2/`: stage-two two-phase final-SkillBank training and evaluation messages.
-- `plots/`: released SFT loss plots.
+- `plots/` contains the SFT loss plots.
 
 ## Scripts
 

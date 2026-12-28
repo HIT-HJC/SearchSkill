@@ -17,7 +17,7 @@ Training samples 24 questions per step from [3,400 training questions](data/trai
 
 ## Evaluate
 
-With the retriever running, evaluate the [released step 400 model](https://huggingface.co/HJCHJC/SearchSkill-skillRL-3b-Instruct) directly.
+With the retriever running, evaluate the [step 400 checkpoint](https://huggingface.co/HJCHJC/SearchSkill-skillRL-3b-Instruct).
 
 ```bash
 MODEL_PATH="HJCHJC/SearchSkill-skillRL-3b-Instruct" bash reinforcement_learning/skill_grpo/evaluate.sh all

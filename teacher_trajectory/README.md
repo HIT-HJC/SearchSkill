@@ -1,6 +1,6 @@
 # Teacher Trajectory Construction
 
-This stage builds teacher search trajectories, filters them, and prepares canonical examples for supervised fine-tuning. The released repository already includes trajectory artifacts, so users can build SFT data without rerunning expensive teacher rollout.
+This stage builds teacher search trajectories, filters them, and prepares canonical examples for supervised fine-tuning. Use the trajectories in the repository to build SFT data without rerunning teacher rollouts.
 
 ## Included Artifacts
 

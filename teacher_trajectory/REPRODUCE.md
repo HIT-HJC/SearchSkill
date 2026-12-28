@@ -4,7 +4,7 @@ For the full project flow, start with `../REPRODUCE.md`. This file only covers t
 
 ## Stable Path
 
-Use the released canonical trajectory set:
+Check that the canonical trajectory file is present.
 
 ```bash
 python - <<'PY'
@@ -68,4 +68,4 @@ python teacher_trajectory/src/pack_sft.py \
   --output-path teacher_trajectory/runs/example/sft/train.jsonl
 ```
 
-The released canonical set was assembled from the same `src/` pipeline, then exported to `teacher_trajectory/data/canonical_trajectories.jsonl`. Replace any API, retriever, or path settings for your environment.
+We used the same `src/` pipeline to build the canonical set and exported it to `teacher_trajectory/data/canonical_trajectories.jsonl`. Adjust the API, retriever, and path settings for your environment.

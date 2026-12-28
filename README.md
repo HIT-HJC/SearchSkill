@@ -49,7 +49,7 @@ With self-generated skills and skill-framework RL, SearchSkill reaches **38.13%*
 
 - `data_preparation/`: sampled training data, profiling reports, and sampling scripts.
 - `skill_bank/`: seed bank, four evolution rounds, final SkillBank, and the policy eval script.
-- `teacher_trajectory/`: teacher rollout code and released canonical trajectories.
+- `teacher_trajectory/` contains the teacher rollout code and canonical trajectories.
 - `supervised_finetuning/`: SFT data builders, LoRA training wrappers, and merge script.
 - `self_evolved_sft_7b/`: minimal 7B self-evolved rollout, two-stage SFT, and seven-task evaluation reproduction.
 - `reinforcement_learning/`: RL data builder, training wrappers, and benchmark evaluation launcher.
@@ -114,7 +114,7 @@ Key retriever files:
 
 ## 3. Prepare Data
 
-The repository already includes released samples and benchmark splits. To rebuild the sampled training data:
+The repository includes training samples and benchmark splits. Run these scripts to regenerate the training samples.
 
 ```bash
 bash data_preparation/run_singlehop_sampling.sh
@@ -130,7 +130,7 @@ Key code:
 
 ## 4. Build Or Reuse The SkillBank
 
-The final released bank is:
+The final SkillBank is stored at the following path.
 
 ```bash
 skill_bank/round_4_musique/outputs/final_skill_bank.md
@@ -164,7 +164,7 @@ Key code:
 
 ## 5. Build Teacher Trajectories
 
-The released canonical trajectory file is:
+The canonical trajectories are stored in this file.
 
 ```bash
 teacher_trajectory/data/canonical_trajectories.jsonl
@@ -200,7 +200,7 @@ Key code:
 
 ## 6. Train SFT
 
-The checked-in SFT data can be used directly. To rebuild it from the released canonical trajectories:
+Use the SFT data in the repository or rebuild it from the canonical trajectories.
 
 ```bash
 python supervised_finetuning/scripts/build_stage1_dataset.py \
@@ -236,7 +236,7 @@ python supervised_finetuning/scripts/merge_lora.py \
   --overwrite
 ```
 
-Other released wrappers are available for 3B/7B base and instruct backbones:
+The following scripts support the 3B and 7B Base and Instruct models.
 
 - `supervised_finetuning/scripts/train_stage1_*.sh`
 - `supervised_finetuning/scripts/train_stage2_*.sh`
@@ -254,7 +254,7 @@ cp -r external/runtime_patch/* "<rl_runtime>/"
 export RUNTIME_ROOT="<rl_runtime>"
 ```
 
-Build or reuse the released RL parquet data:
+Use the existing RL data or regenerate the Parquet files with this command.
 
 ```bash
 python reinforcement_learning/scripts/build_policy_dataset.py \

@@ -2,7 +2,7 @@
 
 This stage builds the final retrieval skill bank used by teacher trajectories, SFT data construction, and RL training.
 
-## Use Released Bank
+## Use the Final SkillBank
 
 ```bash
 skill_bank/round_4_musique/outputs/final_skill_bank.md

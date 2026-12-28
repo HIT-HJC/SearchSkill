@@ -12,7 +12,7 @@ For the 3B model with the self-evolved SkillBank, see [SearchSkill-skillRL-3b-In
 ## Data
 
 - `source_data/policy_training_pool/`: train/dev JSONL source data.
-- `data/policy_*`: parquet files used by the released training wrappers.
+- `data/policy_*` contains the Parquet files used by the training scripts.
 
 Rebuild parquet data:
 
@@ -38,7 +38,7 @@ All wrapper defaults can be overridden with environment variables such as `DATA_
 
 ## Test
 
-Install `requirements-eval.txt`, start the retriever server from the root README, and set `MODEL_PATH` to a local dense checkpoint or a released Hugging Face model id from [https://huggingface.co/HJCHJC](https://huggingface.co/HJCHJC). The launcher defaults to one GPU; override `SHARD_COUNT` and `GPU_IDS_CSV` for multi-GPU evaluation.
+Install `requirements-eval.txt` and start the retriever as described in the root README. Set `MODEL_PATH` to a local dense checkpoint or a [Hugging Face model ID](https://huggingface.co/HJCHJC). The launcher uses one GPU by default. Set `SHARD_COUNT` and `GPU_IDS_CSV` for multi-GPU evaluation.
 
 ```bash
 MODEL_PATH="<checkpoint_or_model>" bash reinforcement_learning/scripts/evaluate_policy.sh all

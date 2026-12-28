@@ -61,7 +61,7 @@ export OPENAI_BASE_URL="${OPENAI_BASE_URL:-https://api.openai.com/v1}"
 
 ## 2. Data
 
-Use the released samples directly, or rebuild them:
+Use the training samples in the repository or regenerate them with these scripts.
 
 ```bash
 bash data_preparation/run_singlehop_sampling.sh
@@ -93,7 +93,7 @@ python skill_bank/round_4_musique/run_b4_expand.py --base-url "$OPENAI_BASE_URL"
 
 ## 4. Teacher Trajectories
 
-The released canonical file is:
+The canonical trajectories are stored in this file.
 
 ```bash
 teacher_trajectory/data/canonical_trajectories.jsonl
@@ -176,4 +176,4 @@ bash reinforcement_learning/scripts/train_7b_instruct.sh
 MODEL_PATH="<checkpoint_or_model>" bash reinforcement_learning/scripts/evaluate_policy.sh all
 ```
 
-Set `MODEL_PATH` to a local checkpoint or a [released model](https://huggingface.co/HJCHJC). Start the retriever first.
+Start the retriever and set `MODEL_PATH` to a local checkpoint or a [Hugging Face model ID](https://huggingface.co/HJCHJC).

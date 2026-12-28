@@ -4,7 +4,7 @@ For the full project flow, start with `../REPRODUCE.md`. This file only covers t
 
 ## Stable Path
 
-The released repository already includes sampled data, profiles, group annotations, and reports. To verify them:
+Run the following check on the sampled data, profiles, group annotations, and reports in the repository.
 
 ```bash
 python - <<'PY'
@@ -51,4 +51,4 @@ Review the generated reports before proceeding:
 ls data_preparation/reports
 ```
 
-If the regenerated samples differ from the release, document the dataset mirror, seed, and script arguments used.
+If the regenerated samples differ from those in the repository, document the dataset mirror, seed, and script arguments used.
